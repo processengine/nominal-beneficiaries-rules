@@ -4,10 +4,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createEngine } = require('@jsonspecs/rules');
 const fixture = require('./fixtures/pay-1035-street-types.json');
+const garFixture = require('./fixtures/pay-1101-street-types.json');
 const dictionary = require('../rules/dictionaries/street_types_fias_basic.json');
 const engine = createEngine({ operators: require('../operators/node') });
 const prepared = engine.compileSnapshot(require('../dist/snapshot.json'));
 const additions = fixture.types.flatMap(type => type.entries);
+const allSpellings = [...fixture.previousEntries, ...additions, ...garFixture.entries];
 const types = ['fl-resident', 'fl-nonresident', 'ip-resident', 'ip-nonresident'];
 
 // Исследовательский debug не требовал полной анкеты. Здесь используются
@@ -24,32 +26,28 @@ function run(type, streetType, { update = false, change = () => {} } = {}) {
   });
 }
 
-test('PAY-1035: exact approved additions preserve all previous dictionary values', () => {
+test('PAY-1101: the dictionary contains the 53 GAR spellings and all 89 previous values', () => {
   assert.equal(fixture.types.length, 35);
   assert.equal(additions.length, 59);
   assert.equal(new Set(additions).size, 59);
-  assert.deepEqual([...dictionary.entries].sort(), [...fixture.previousEntries, ...additions].sort());
-  assert.equal(new Set(dictionary.entries).size, 89);
+  assert.equal(garFixture.entries.length, 53);
+  assert.equal(new Set(allSpellings).size, 142);
+  assert.deepEqual([...dictionary.entries].sort(), [...allSpellings].sort());
 });
 
 for (const type of types) {
   for (const update of [false, true]) {
     if (update && type === 'ip-nonresident') continue;
     const label = `${type} ${update ? 'partial update' : 'registration'}`;
-    test(`PAY-1035: all 59 approved spellings pass ${label} with a complete API fixture`, () => {
-      for (const streetType of additions) {
+    test(`PAY-1101: all 142 spellings pass ${label} with a complete API fixture`, () => {
+      for (const streetType of allSpellings) {
         const result = run(type, streetType, { update });
         assert.equal(result.status, 'OK', `${streetType}: ${JSON.stringify(result.issues)}`);
         assert.deepEqual(result.issues, []);
       }
     });
-    test(`PAY-1035: previous spellings remain valid in ${label}`, () => {
-      for (const streetType of fixture.previousEntries) {
-        assert.equal(run(type, streetType, { update }).status, 'OK', streetType);
-      }
-    });
     test(`PAY-1035: unknown and unapproved aliases still fail ${label}`, () => {
-      for (const streetType of ['снт', 'гск', 'днт', 'онт', 'днп', 'тер. СОСН', 'несуществующий тип']) {
+      for (const streetType of ['днт', 'онт', 'тер. СОСН', 'несуществующий тип']) {
         const result = run(type, streetType, { update });
         assert.equal(result.status, 'ERROR', streetType);
         assert.deepEqual(result.issues.map(({ code, field, level }) => ({ code, field, level })), [{
