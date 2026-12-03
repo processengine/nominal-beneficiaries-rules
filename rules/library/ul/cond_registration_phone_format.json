@@ -1,0 +1,12 @@
+{
+  "id": "library.ul.cond_registration_phone_format",
+  "type": "condition",
+  "when": {
+    "all": [
+      "library.common.pred_phone_present"
+    ]
+  },
+  "steps": [
+    "library.ul.registration_phone_format"
+  ]
+}

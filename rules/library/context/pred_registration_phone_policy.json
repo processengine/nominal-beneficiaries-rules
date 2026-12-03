@@ -1,0 +1,6 @@
+{
+  "id": "library.context.pred_registration_phone_policy",
+  "type": "rule",
+  "operator": "not_empty",
+  "field": "$context.registrationPhonePolicy"
+}

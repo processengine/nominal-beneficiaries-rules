@@ -1,0 +1,10 @@
+{
+  "id": "library.common.cond_legacy_registration_contacts",
+  "type": "condition",
+  "when": {
+    "not": "library.context.pred_registration_phone_policy"
+  },
+  "steps": [
+    "library.common.contacts_any"
+  ]
+}

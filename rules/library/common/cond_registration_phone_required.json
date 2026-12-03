@@ -1,0 +1,12 @@
+{
+  "id": "library.common.cond_registration_phone_required",
+  "type": "condition",
+  "when": {
+    "all": [
+      "library.context.pred_registration_phone_policy"
+    ]
+  },
+  "steps": [
+    "library.common.registration_phone_required"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "UL resident valid merchant application",
+  "pipelineId": "entrypoints.ul_resident.full_validation",
+  "payload": {
+    "beneficiary": {
+      "type": "UL_RESIDENT",
+      "inn": "6454122829",
+      "participationId": "UL-PARTICIPATION-0001",
+      "account": {
+        "number": "40702810120028000006"
+      },
+      "contacts": {
+        "phone": "9801611004"
+      },
+      "status": {
+        "startDate": "2026-06-15"
+      },
+      "address": {
+        "legal": {
+          "regionCode": "64",
+          "postalCode": "410028",
+          "city": "Саратов",
+          "streetType": "ул",
+          "street": "им Горького А.М.",
+          "house": "16/20",
+          "countryCode": "RU",
+          "fullAddress": "410028, Саратов"
+        }
+      },
+      "tax": {
+        "foreignTaxResident": false,
+        "passiveNfe": false,
+        "controllingPersonsForeignTaxResident": false,
+        "usTaxResident": false,
+        "controllingPersonsUsTaxResident": false
+      }
+    }
+  },
+  "context": {
+    "currentDate": "2026-06-15",
+    "registrationPhonePolicy": "UL_RESIDENT"
+  },
+  "expect": {
+    "status": "OK",
+    "exact": true,
+    "issues": []
+  },
+  "id": "pay-1086-ul-resident-phone-only"
+}

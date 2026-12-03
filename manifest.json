@@ -1,7 +1,7 @@
 {
   "project": {
     "id": "nominal-beneficiaries-rules",
-    "version": "2.0.18",
+    "version": "2.0.19",
     "title": "Бенефициары номинальных счетов",
     "description": "Пакет правил для проверки бенефициаров номинальных счетов: ФЛ, ИП и ЮЛ, резиденты и нерезиденты, а также отвязка бенефициара",
     "language": "ru"
@@ -377,6 +377,10 @@
       "beneficiary.address.legal.regionArea": {
         "title": "Район юридического адреса",
         "description": "Необязательное название района юридического адреса ЮЛ-резидента; при передаче непустая строка."
+      },
+      "$context.registrationPhonePolicy": {
+        "title": "Политика контактов регистрации",
+        "description": "Тип бенефициара из нового входа процесса PAY-1086. Сохранённый вход PAY-1079 передаёт прежний контекст."
       }
     },
     "entrypoints": {
@@ -2386,6 +2390,51 @@
       "internal.ul_resident.address.cond_street_pair": {
         "title": "Пара уличных полей адреса ЮЛ",
         "description": "Улица и её тип передаются совместно; отсутствие обоих допустимо для последующей проверки адреса в ЦФТ."
+      },
+      "library.common.cond_legacy_registration_contacts": {
+        "title": "Минимум контактов на прежнем входе регистрации"
+      },
+      "library.common.cond_registration_phone_required": {
+        "title": "Проверка телефона на новом входе ФЛ или ИП"
+      },
+      "library.common.registration_phone_required": {
+        "title": "Обязательный телефон в новой регистрации"
+      },
+      "library.context.pred_registration_phone_policy": {
+        "title": "Вход регистрации использует правила PAY-1086"
+      },
+      "library.fl_nonresident.common.cond_legacy_registration_contacts": {
+        "title": "Минимум контактов на прежнем входе регистрации"
+      },
+      "library.ip_nonresident.common.cond_legacy_registration_contacts": {
+        "title": "Минимум контактов на прежнем входе регистрации"
+      },
+      "library.ul.cond_legacy_registration_contacts": {
+        "title": "Минимум контактов на прежнем входе регистрации"
+      },
+      "library.ul.cond_registration_contacts": {
+        "title": "Контакты на новом входе ЮЛ"
+      },
+      "library.ul.cond_registration_phone_format": {
+        "title": "Формат переданного телефона организации"
+      },
+      "library.ul.registration_phone_format": {
+        "title": "Телефон организации в формате, который принимает ЦФТ"
+      },
+      "library.ul_nonresident.cond_legacy_registration_contacts": {
+        "title": "Минимум контактов на прежнем входе регистрации"
+      },
+      "library.ul_nonresident.cond_registration_contacts": {
+        "title": "Контакты на новом входе ЮЛ"
+      },
+      "library.ul_nonresident.cond_registration_phone_format": {
+        "title": "Формат переданного телефона организации"
+      },
+      "library.ul_nonresident.registration_phone_format": {
+        "title": "Телефон организации в формате, который принимает ЦФТ"
+      },
+      "library.ul_nonresident.registration_phone_required": {
+        "title": "Обязательный телефон ЮЛ-нерезидента в новой регистрации"
       }
     },
     "operators": {

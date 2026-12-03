@@ -1,0 +1,14 @@
+{
+  "id": "library.ul.cond_registration_contacts",
+  "type": "condition",
+  "when": {
+    "all": [
+      "library.context.pred_registration_phone_policy"
+    ]
+  },
+  "steps": [
+    "library.common.registration_phone_required",
+    "library.ul.cond_registration_phone_format",
+    "library.common.cond_email_if_present"
+  ]
+}

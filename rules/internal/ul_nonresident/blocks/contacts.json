@@ -2,6 +2,7 @@
   "id": "internal.ul_nonresident.blocks.contacts",
   "type": "pipeline",
   "steps": [
-    "library.ul_nonresident.contacts_any"
+    "library.ul_nonresident.cond_legacy_registration_contacts",
+    "library.ul_nonresident.cond_registration_contacts"
   ]
 }

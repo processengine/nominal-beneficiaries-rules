@@ -1,0 +1,40 @@
+{
+  "id": "library.common.registration_phone_required",
+  "type": "rule",
+  "operator": "not_empty",
+  "field": "beneficiary.contacts.phone",
+  "issue": {
+    "level": "ERROR",
+    "code": "BEN.CONTACTS.PHONE.REQUIRED",
+    "message": "Укажите контактный телефон",
+    "meta": {
+      "requirements": [
+        {
+          "document": "Бизнес-требования для работы с бенефициарами номинальных счетов.docx",
+          "documentSha256": "sha256:521375fedfffed655736cadc6d13bd564d55aef68777cc8a3f96d24bc6235578",
+          "section": "2. Набор полей для физических лиц (ФЛ)",
+          "item": "п. 28 — Номер мобильного телефона в РФ",
+          "page": 13,
+          "pageKind": "section-start"
+        },
+        {
+          "document": "Бизнес-требования для работы с бенефициарами номинальных счетов.docx",
+          "documentSha256": "sha256:521375fedfffed655736cadc6d13bd564d55aef68777cc8a3f96d24bc6235578",
+          "section": "2. Набор полей для индивидуальных предпринимателей (ИП)",
+          "item": "п. 31 — Номер мобильного телефона в РФ",
+          "page": 7,
+          "pageKind": "section-start"
+        },
+        {
+          "document": "Бизнес-требования для работы с бенефициарами номинальных счетов.docx",
+          "documentSha256": "sha256:521375fedfffed655736cadc6d13bd564d55aef68777cc8a3f96d24bc6235578",
+          "section": "2. Набор полей для юридических лиц (ЮЛ)",
+          "item": "пп. 11–12 — контактные данные",
+          "page": 5,
+          "pageKind": "section-start"
+        }
+      ],
+      "explanation": "PAY-1086: телефон обязателен при регистрации, электронная почта необязательна."
+    }
+  }
+}

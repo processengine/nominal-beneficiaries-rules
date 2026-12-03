@@ -1,0 +1,25 @@
+{
+  "id": "library.ul_nonresident.registration_phone_format",
+  "type": "rule",
+  "operator": "matches_regex",
+  "field": "beneficiary.contacts.foreignPhone",
+  "value": "^(?:(?:\\+?7|8)[ ()\\-]*)?(?:[ ()\\-]*[0-9]){10}[ ()\\-]*$",
+  "issue": {
+    "level": "ERROR",
+    "code": "UL_NONRESIDENT.UL.CONTACTS.PHONE.FORMAT",
+    "message": "Укажите телефон из 10 цифр, можно с префиксом +7 или 8",
+    "meta": {
+      "requirements": [
+        {
+          "document": "Бизнес-требования для работы с бенефициарами номинальных счетов.docx",
+          "documentSha256": "sha256:521375fedfffed655736cadc6d13bd564d55aef68777cc8a3f96d24bc6235578",
+          "section": "2. Набор полей для юридических лиц (ЮЛ)",
+          "item": "пп. 11–12 — контактные данные",
+          "page": 5,
+          "pageKind": "section-start"
+        }
+      ],
+      "explanation": "PAY-1086: телефон обязателен при регистрации, электронная почта необязательна."
+    }
+  }
+}

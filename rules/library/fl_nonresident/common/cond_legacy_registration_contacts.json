@@ -1,0 +1,10 @@
+{
+  "id": "library.fl_nonresident.common.cond_legacy_registration_contacts",
+  "type": "condition",
+  "when": {
+    "not": "library.context.pred_registration_phone_policy"
+  },
+  "steps": [
+    "library.fl_nonresident.common.contacts_any"
+  ]
+}
